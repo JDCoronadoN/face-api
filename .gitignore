@@ -1,0 +1,6 @@
+.env
+*.tflite
+models/
+sessions/
+__pycache__/
+*.pyc
