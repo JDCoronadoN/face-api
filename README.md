@@ -49,8 +49,7 @@ NOTIF_INTERVALO=5
 NOTIF_MAX_INTENTOS=5
 ```
 Pasos para iniciar
-
-bash
+```bash
 # 1. Clonar el repositorio
 git clone <url-del-repo>
 cd face-api
@@ -59,6 +58,7 @@ cd face-api
 
 # 3. Construir y levantar el contenedor
 docker compose up -d --build
+```
 ⚠️ Importante: El Worker de Notificaciones
 Al iniciar, el archivo main.py lanza automáticamente el worker de notifier.py en un hilo separado. Si modificas el código de notifier.py, debes reiniciar el contenedor (docker restart face-api) para que los cambios surtan efecto.
 
