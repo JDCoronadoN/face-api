@@ -47,3 +47,28 @@ WAHA_API_KEY=tu_api_key_de_waha
 WAHA_SESSION=nombre_de_tu_sesion_waha
 NOTIF_INTERVALO=5
 NOTIF_MAX_INTENTOS=5
+
+Pasos para iniciar
+
+bash
+# 1. Clonar el repositorio
+git clone <url-del-repo>
+cd face-api
+
+# 2. Asegurarse de tener el archivo .env
+
+# 3. Construir y levantar el contenedor
+docker compose up -d --build
+⚠️ Importante: El Worker de Notificaciones
+Al iniciar, el archivo main.py lanza automáticamente el worker de notifier.py en un hilo separado. Si modificas el código de notifier.py, debes reiniciar el contenedor (docker restart face-api) para que los cambios surtan efecto.
+
+🧪 Endpoints Principales
+POST /login: Autenticación con correo/contraseña. Devuelve un JWT.
+
+POST /register: Registro de nuevos usuarios (hashea la contraseña).
+
+POST /login_pin: Autenticación utilizando un PIN de 4 dígitos.
+
+POST /register_pin: Asigna un PIN hasheado a un usuario existente.
+
+Desarrollado por Jorge Daniel Coronado Nova para el proyecto Home Access.
