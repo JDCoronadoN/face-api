@@ -1,0 +1,33 @@
+services:
+  face-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: face-api
+    restart: unless-stopped
+    environment:
+      # Conexión a tu base de datos existente usando el nombre del contenedor Docker
+      DATABASE_URL: "postgresql://postgres:mysecretpassword@postgres_db:5432/access_control_db"
+      # Opcional: define el umbral de similitud para comparaciones
+      SIMILARITY_THRESHOLD: "0.65"
+      WAHA_URL: "http://waha:3000"
+      WAHA_API_KEY: "dd6a4eef54824deb8d596b8b116d3a97"
+      WAHA_SESSION: "Uptime-kuma"
+      NOTIF_INTERVALO: "5"
+      NOTIF_MAX_INTENTOS: "5"
+    volumes:
+      # Mapea la carpeta del proyecto en el host al contenedor.
+      # Los modelos descargados por DeepFace se guardarán aquí (si configuras el env var)
+      # O simplemente usamos esta carpeta para el código.
+      - ./app:/code/app
+    networks:
+      - red-servidor
+    # No exponemos puertos al host por ahora. Nginx Proxy Manager se encargará del ruteo.
+    # La app Android se comunicará a través de NPM (nginx-proxy-manager).
+    # ports:
+    #   - "8000:8000"
+
+networks:
+  red-servidor:
+    # Le decimos a Docker Compose que la red ya existe y no intente crearla
+    external: true
