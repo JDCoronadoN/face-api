@@ -47,7 +47,7 @@ WAHA_API_KEY=tu_api_key_de_waha
 WAHA_SESSION=nombre_de_tu_sesion_waha
 NOTIF_INTERVALO=5
 NOTIF_MAX_INTENTOS=5
-
+```
 Pasos para iniciar
 
 bash
