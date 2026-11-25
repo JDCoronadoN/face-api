@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 venv/
 env/
+*.tar.gz
 
 # Archivos de entorno y secretos
 .env
